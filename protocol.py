@@ -6,7 +6,7 @@ HEADER_SIZE = struct.calcsize(HEADER_FMT)
 
 
 def send_msg(sock, payload: dict) -> None:
-    """Serialize a dist as UTF-8 JSON and send it with a 4-byte length prefix."""
+    """Serialize a dict as UTF-8 JSON and send it with a 4-byte length prefix."""
     body = json.dumps(payload, separators=(",", ":")).encode("utf-8")
     header = struct.pack(HEADER_FMT, len(body))
     sock.sendall(header + body)
@@ -26,7 +26,7 @@ def _recv_exact(sock, num_bytes: int) -> bytes:
 
 
 def recv_msg(sock) -> dict:
-    """Recieve one length-prefixed JSON message and return it as a Python dict."""
+    """Receive one length-prefixed JSON message and return it as a Python dict."""
     header = _recv_exact(sock, HEADER_SIZE)
     (length,) = struct.unpack(HEADER_FMT, header)
     body = _recv_exact(sock, length)

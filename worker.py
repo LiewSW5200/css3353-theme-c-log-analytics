@@ -18,7 +18,7 @@ def run_workers(host, port, worker_id, filepath_override, fail_after):
             msg_type = msg.get("type")
 
             if msg_type == "STOP":
-                print(f"[{worker_id}] Recieved STOP after {tasks_done} tasks. Exiting cleanly.")
+                print(f"[{worker_id}] Received STOP after {tasks_done} tasks. Exiting cleanly.")
                 break
 
             if msg_type == "TASK":
